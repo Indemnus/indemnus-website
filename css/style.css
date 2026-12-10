@@ -295,6 +295,7 @@ input:user-invalid{border-color:#c0392b}
 .client-center{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center;box-shadow:var(--shadow-sm)}
 .client-center h2{font-size:1.8rem}
 .carrier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+#carriers .carrier-grid + .section-head{margin-top:3.25rem}
 .carrier-card{background:#fff;border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow-sm);border-top:4px solid var(--brand);transition:transform .35s var(--ease),box-shadow .35s}
 .carrier-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .carrier-card h3{font-style:italic;font-size:1.5rem;padding-bottom:.75rem;margin-bottom:.5rem;border-bottom:1px solid var(--line)}
