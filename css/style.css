@@ -430,6 +430,33 @@ html:not(.fx) :is(a,button,.btn,.line-card,.line-detail,.why,.ab-card,.ab-tile,.
 html:not(.fx) .site-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}
 html:not(.fx) .welcome-art img{-webkit-mask-image:none!important;mask-image:none!important;mix-blend-mode:normal!important}
 
+/* Carrier logo marquee between the quote hero and Welcome */
+.logo-marquee{padding:1.6rem 0 1.85rem;background:#fff;border-bottom:1px solid var(--line)}
+.logo-marquee .section-head{margin-bottom:.85rem}
+.logo-marquee-window{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.logo-marquee-track{display:flex;width:max-content;animation:logo-marquee 46s linear infinite}
+.logo-marquee:hover .logo-marquee-track{animation-play-state:paused}
+.logo-marquee-set{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.logo-marquee-set li{flex:none;display:flex;align-items:center;justify-content:center;height:52px;margin-right:3.25rem}
+.logo-marquee-set img{height:40px;width:auto;max-width:168px;object-fit:contain;display:block;filter:grayscale(1);opacity:.7;transition:filter .25s var(--ease),opacity .25s}
+.logo-marquee-set li:hover img{filter:none;opacity:1}
+@keyframes logo-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:600px){
+  .logo-marquee{padding:1.25rem 0 1.4rem}
+  .logo-marquee-set li{height:44px;margin-right:2rem}
+  .logo-marquee-set img{height:32px;max-width:132px}
+}
+@media (prefers-reduced-motion:reduce){
+  .logo-marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;row-gap:.5rem}
+  .logo-marquee-set[aria-hidden="true"]{display:none}
+  .logo-marquee-window{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .logo-marquee-set{flex-wrap:wrap;justify-content:center;max-width:1180px;margin:0 auto}
+}
+html:not(.fx) .logo-marquee-track{flex-wrap:wrap;width:auto;justify-content:center}
+html:not(.fx) .logo-marquee-set[aria-hidden="true"]{display:none}
+html:not(.fx) .logo-marquee-window{overflow:visible;-webkit-mask-image:none;mask-image:none}
+html:not(.fx) .logo-marquee-set{flex-wrap:wrap;justify-content:center;max-width:1180px;margin:0 auto}
+
 /* Welcome art is now the standalone 25 Years badge */
 .welcome-art{display:flex;justify-content:center;align-items:flex-start}
 .welcome-art img{width:200px;max-width:100%;opacity:1;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 10px 22px rgba(0,60,90,.25))}
