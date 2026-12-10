@@ -1,0 +1,92 @@
+/* Indemnus FAQ chatbot styles. Uses the colors/fonts from css/style.css. */
+.ic-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.ic-launcher{position:fixed;right:1.25rem;bottom:1.25rem;z-index:90;width:60px;height:60px;border-radius:50%;border:0;padding:0;background:var(--brand);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 26px -6px rgba(0,63,87,.55),0 0 0 4px rgba(249,180,107,.0);transition:transform .25s var(--ease),background .2s,box-shadow .25s}
+.ic-launcher::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid #fff}
+.ic-launcher:hover{background:var(--brand-dark);transform:translateY(-2px)}
+.ic-launcher:focus-visible,.ic-close:focus-visible,.ic-chip:focus-visible,.ic-send:focus-visible,.ic-panel a:focus-visible,.ic-log:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic-input:focus-visible{outline:3px solid var(--accent);outline-offset:0;border-color:var(--brand)}
+.ic-launcher .ic-ico-close{display:none}
+body.ic-is-open .ic-launcher .ic-ico-chat{display:none}
+body.ic-is-open .ic-launcher .ic-ico-close{display:block}
+body.ic-is-open .ic-launcher::after{display:none}
+
+/* keep the existing back-to-top button clear of the chat button */
+body.has-chatbot .to-top{bottom:5.6rem}
+
+.ic-panel{position:fixed;right:1.25rem;bottom:5.6rem;z-index:89;width:380px;max-width:calc(100vw - 2.5rem);height:min(600px,calc(100vh - 7.5rem));height:min(600px,calc(100dvh - 7.5rem));display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow),0 0 0 1px rgba(0,63,87,.08);overflow:hidden;font-family:var(--body);font-size:15px;line-height:1.5;color:var(--text);opacity:0;transform:translateY(14px) scale(.98);transform-origin:bottom right;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.ic-panel[hidden]{display:none}
+.ic-panel.ic-open{opacity:1;transform:none}
+.ic-panel:focus{outline:none}
+
+.ic-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.9rem 1rem .9rem 1.1rem;background:var(--brand-deep);color:#fff;border-bottom:4px solid var(--accent)}
+.ic-head h2{font:700 1.1rem var(--head);font-style:normal;color:#fff;margin:0;letter-spacing:.01em}
+.ic-head p{margin:0;font-size:.8rem;color:#cfe6ef}
+.ic-close{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.ic-close:hover{background:rgba(255,255,255,.24)}
+
+.ic-log{flex:1;overflow-y:auto;padding:1rem;background:#f6fafc;display:flex;flex-direction:column;gap:.7rem;overscroll-behavior:contain}
+.ic-msg{display:flex;flex-direction:column;max-width:92%;animation:ic-in .25s var(--ease)}
+.ic-msg.ic-noanim{animation:none}
+.ic-bot{align-self:flex-start;align-items:flex-start}
+.ic-user{align-self:flex-end;align-items:flex-end}
+@keyframes ic-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ic-bubble{padding:.65rem .85rem;border-radius:14px;overflow-wrap:anywhere}
+.ic-bot .ic-bubble{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;box-shadow:var(--shadow-sm)}
+.ic-user .ic-bubble{background:var(--brand);color:#fff;border-bottom-right-radius:4px}
+.ic-bubble p{margin:0 0 .55em}
+.ic-bubble p:last-child,.ic-bubble ul:last-child{margin-bottom:0}
+.ic-bubble ul{margin:.2em 0 .6em;padding-left:1.2em}
+.ic-bubble li{margin:.15em 0}
+.ic-bubble a{color:var(--brand-dark);font-weight:600;text-decoration:underline}
+.ic-bubble strong{font-family:var(--head)}
+.ic-note{font-size:.85rem;color:var(--muted);background:#fff7ec;border-left:3px solid var(--accent);padding:.35rem .55rem;border-radius:0 8px 8px 0}
+.ic-person{display:flex;flex-direction:column;gap:.15rem;background:var(--brand-tint);border-radius:10px;padding:.55rem .75rem;margin:.25rem 0 .55rem}
+.ic-person strong{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-deep)}
+.ic-person a{font-weight:700;font-size:1rem}
+.ic-typing .ic-bubble{color:var(--muted);font-style:italic}
+
+.ic-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.ic-chip{font:600 .85rem var(--head);letter-spacing:.01em;color:var(--brand-dark);background:#fff;border:1.5px solid var(--brand);border-radius:999px;padding:.4rem .8rem;cursor:pointer;transition:background .15s,color .15s}
+.ic-chip:hover{background:var(--brand);color:#fff}
+.ic-chip-person{border-color:var(--accent-dark);color:#7a4500;background:#fff3e2}
+.ic-chip-person:hover{background:var(--accent);color:var(--charcoal)}
+.ic-chips-mini .ic-chip{font-size:.8rem;padding:.3rem .7rem}
+
+.ic-person-bar{padding:.4rem 1rem;font-size:.82rem;background:#fff3e2;border-top:1px solid #f3dcbc;color:var(--charcoal);text-align:center}
+.ic-person-bar a{color:var(--brand-dark);font-weight:700}
+.ic-form{display:flex;gap:.5rem;padding:.7rem .8rem .5rem;background:#fff;border-top:1px solid var(--line)}
+.ic-input{flex:1;min-width:0;font:400 16px var(--body);color:var(--text);padding:.6rem .85rem;border:1.5px solid var(--line);border-radius:999px;background:#fff}
+.ic-send{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.ic-send:hover{background:var(--brand-dark)}
+.ic-foot{margin:0;padding:0 1rem .6rem;font-size:.74rem;color:var(--muted);text-align:center;background:#fff}
+
+/* give the footer room so the chat button never covers its text */
+body.has-chatbot .site-footer{padding-bottom:4.5rem}
+
+/* phones: full-width sheet */
+@media (max-width:600px){
+  .ic-launcher{right:1rem;bottom:1rem;width:56px;height:56px}
+  body.has-chatbot .to-top{right:1.1rem;bottom:5rem}
+  .ic-panel{right:0;left:0;bottom:0;width:100%;max-width:none;height:88vh;height:88dvh;border-radius:18px 18px 0 0;transform:translateY(24px)}
+  body.ic-is-open .ic-launcher{display:none}
+  body.ic-is-open{overflow:hidden}
+  .ic-msg{max-width:96%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ic-panel,.ic-launcher,.ic-chip,.ic-msg{transition:none;animation:none}
+  .ic-launcher:hover{transform:none}
+}
+@media print{.ic-launcher,.ic-panel{display:none!important}}
+
+/* iBoy profile picture */
+.ic-launcher{overflow:visible;background:#d6ecf6;border:3px solid #fff}
+.ic-launcher:hover{background:#d6ecf6}
+.ic-launcher .ic-avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+body.ic-is-open .ic-launcher{background:var(--brand)}
+.ic-head{justify-content:flex-start}
+.ic-head-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#d6ecf6;flex:none}
+.ic-head-text{flex:1;min-width:0}
+.ic-close{margin-left:auto}
+body.ic-is-open .ic-launcher,body.ic-is-open .ic-launcher:hover{background:var(--brand-deep,#003f57)!important;border-color:#fff}

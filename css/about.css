@@ -1,0 +1,73 @@
+/* About page: premium scroll-reveal layout */
+.ab-split{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.ab-side{position:sticky;top:7.5rem}
+.ab-num{display:block;font-family:var(--head);font-style:italic;font-weight:700;font-size:clamp(4rem,9vw,7rem);line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--accent);letter-spacing:-.02em;margin-bottom:.6rem}
+.ab-side h2,.ab-head h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-bottom:.7rem;letter-spacing:-.01em}
+.ab-rule{display:block;width:64px;height:2px;background:linear-gradient(90deg,var(--accent),transparent);transform-origin:left;transition:width 1.2s var(--ease) .3s}
+.ab-body p{font-size:1.08rem;line-height:1.85;margin:0 0 1.5rem;color:var(--text)}
+.ab-body .ab-lead{font-family:var(--head);font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.5;color:var(--charcoal);font-weight:500;padding-left:1.4rem;border-left:2px solid var(--accent)}
+.ab-who{background:linear-gradient(180deg,#fff,#f6fafc)}
+
+/* Staggered reveal: blur-fade rise, soft and slow */
+[data-r]{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0ms);will-change:opacity,transform}
+[data-r].in{opacity:1;transform:none;filter:none}
+.ab-side:not(.in) .ab-rule,.ab-head:not(.in) .ab-rule{width:0}
+.ab-side.in .ab-rule,.ab-head.in .ab-rule{width:120px}
+
+/* What we offer: dark, gold-trimmed */
+.ab-offer{background:radial-gradient(900px 400px at 85% -10%,rgba(249,180,107,.14),transparent 60%),linear-gradient(160deg,#003347,#004d6b);color:#dcebf2}
+.ab-head{max-width:760px;margin:0 auto 3.5rem;text-align:center}
+.ab-head .ab-rule{margin:0 auto 1.4rem;transform-origin:center}
+.ab-head p{font-size:1.1rem;line-height:1.8}
+.ab-offer h2,.ab-offer h3{color:#fff}
+.ab-offer .ab-head p{color:#c3dbe6}
+.ab-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.ab-card{position:relative;padding:2.4rem 2rem 2.2rem;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(249,180,107,.28);border-radius:14px;backdrop-filter:blur(4px);transition:transform .5s var(--ease),border-color .4s,box-shadow .5s,opacity 1.1s var(--ease),filter 1.1s var(--ease)}
+.ab-card::before{content:"";position:absolute;left:2rem;right:2rem;top:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+.ab-card.in:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 28px 50px -20px rgba(0,0,0,.55)}
+.ab-ico{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--accent);margin-bottom:1.2rem}
+.ab-ico svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ab-card h3{font-size:1.4rem;margin-bottom:.6rem}
+.ab-card p{margin:0;color:#c3dbe6;line-height:1.75}
+.ab-foot{max-width:760px;margin:3rem auto 0;text-align:center;color:#c3dbe6;font-size:1.05rem;line-height:1.8}
+
+/* Why choose: numbered tiles */
+.ab-why{background:#fff}
+.ab-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem}
+.ab-tile{position:relative;padding:2.4rem 2.4rem 2.2rem 5.6rem;border:1px solid #e3ebef;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(0,63,87,.04);transition:transform .5s var(--ease),box-shadow .5s,border-color .4s,opacity 1.1s var(--ease),filter 1.1s var(--ease)}
+.ab-tile.in:hover{transform:translateY(-6px);box-shadow:0 26px 46px -22px rgba(0,63,87,.35);border-color:var(--accent)}
+.ab-n{position:absolute;left:1.6rem;top:1.9rem;font-family:var(--head);font-style:italic;font-weight:700;font-size:2.4rem;color:transparent;-webkit-text-stroke:1.2px var(--accent)}
+.ab-tile h3{font-size:1.3rem;margin-bottom:.55rem}
+.ab-tile p{margin:0;color:var(--muted);line-height:1.75}
+
+/* How we work: timeline that draws as you scroll */
+.ab-how{background:linear-gradient(180deg,#f6fafc,#fff)}
+.ab-steps{list-style:none;margin:0;padding:0 0 0 0;position:relative;--p:0}
+.ab-steps::before,.ab-steps::after{content:"";position:absolute;left:25px;top:10px;width:2px;bottom:10px}
+.ab-steps::before{background:#dbe6eb}
+.ab-steps::after{background:linear-gradient(var(--accent),var(--accent-dark));transform-origin:top;transform:scaleY(var(--p))}
+.ab-step{position:relative;display:grid;grid-template-columns:52px 1fr;gap:1.6rem;padding-bottom:2.6rem}
+.ab-step:last-child{padding-bottom:0}
+.ab-dot{position:relative;z-index:1;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #dbe6eb;font-family:var(--head);font-weight:700;font-size:1.2rem;color:var(--brand-deep);transition:background .6s,border-color .6s,color .6s,box-shadow .6s}
+.ab-step.in .ab-dot{background:var(--brand-deep);border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 6px rgba(249,180,107,.18)}
+.ab-step h3{font-size:1.3rem;margin:.55rem 0 .35rem}
+.ab-step p{margin:0;color:var(--muted);line-height:1.75}
+
+@media (max-width:900px){
+  .ab-split{grid-template-columns:1fr}
+  .ab-side{position:static;margin-bottom:.5rem}
+  .ab-num{font-size:4rem}
+  .ab-cards,.ab-tiles{grid-template-columns:1fr}
+  .ab-tile{padding:2rem 1.6rem 1.8rem 5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-r]{opacity:1;transform:none;filter:none;transition:none}
+  .ab-rule{width:120px!important;transition:none}
+  .ab-steps::after{transform:none}
+}
+.ab-card p::first-letter{text-transform:uppercase}
+
+/* timeline line sits behind the numbered circles */
+.ab-steps::before,.ab-steps::after{z-index:0}
+.ab-step{z-index:1}
+.ab-dot{position:relative;z-index:2}

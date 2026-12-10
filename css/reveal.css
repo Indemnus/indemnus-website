@@ -1,0 +1,4 @@
+/* Shared scroll-reveal (blur-fade rise, staggered). Design of the page is unchanged. */
+[data-r]{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0ms);will-change:opacity,transform}
+[data-r].in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none;filter:none;transition:none}}

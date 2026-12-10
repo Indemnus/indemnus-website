@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>/* Feature check: browsers that cannot run the scroll effects get the plain static site. Add ?static=1 to a URL to preview that version. */
+(function(d,w){try{var ok=!!(w.IntersectionObserver&&w.CSS&&CSS.supports&&CSS.supports('(--a:0)')&&CSS.supports('transform','translateY(1px)')&&CSS.supports('filter','blur(1px)')&&d.documentElement.classList&&d.querySelector&&w.matchMedia);if(ok&&!/[?&]static=1/.test(w.location.search))d.documentElement.className+=' fx';}catch(e){}})(document,window);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Quotes | Indemnus Insurance Agency</title>
+<meta name="description" content="Request free insurance quotes from Indemnus Insurance Agency.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/chatbot.css">
+<link rel="stylesheet" href="css/reveal.css"></head>
+<body data-auto-reveal>
+<div class="topbar"><div class="wrap">
+  <span class="motto">Insurance on your terms</span>
+  <span><a href="tel:8009799030">800-979-9030</a> &middot; <a href="mailto:service@indemnus.com">service@indemnus.com</a></span>
+</div></div>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Indemnus home"><img src="img/indemnus.png" alt="Indemnus - insurance on your terms" width="320" height="66"></a>
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="main-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li class="has-sub"><a href="insurance.html">Insurance</a><button class="sub-toggle" aria-label="Show Insurance menu">&#9662;</button><ul class="sub"><li><a href="insurance.html#auto">Auto</a></li><li><a href="insurance.html#home">Home & Renters</a></li><li><a href="insurance.html#boat">Boat / Watercraft</a></li><li><a href="insurance.html#life">Life</a></li><li><a href="insurance.html#motorcycle">Motorcycle</a></li><li><a href="insurance.html#pet">Pet</a></li><li><a href="insurance.html#rv">RV</a></li></ul></li><li class="has-sub"><a href="customer-service.html">Customer Service</a><button class="sub-toggle" aria-label="Show Customer Service menu">&#9662;</button><ul class="sub"><li><a href="customer-service.html#client-center">Client Center</a></li><li><a href="customer-service.html#carriers">Contact Your Carrier</a></li></ul></li><li><a href="quote.html" class="active">Compare Quotes</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav>
+  <a class="btn btn-small header-cta" href="quote.html">Get a Quote</a>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap">
+  <p class="eyebrow">Compare Quotes</p>
+  <h1>Request your free quote</h1>
+  <p class="lead">Share a few details and an Indemnus agent will compare carriers and get back to you, usually within one business day.</p>
+</div></section>
+
+<section class="section"><div class="wrap form-layout">
+  <!-- Lead capture: works out of the box on Netlify Forms (no EZLynx connection needed). Submissions arrive in Netlify > Forms and can email the team. -->
+  <form class="form-card" id="quote-form" name="quote-request" action="/thanks.html" method="post" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="quote-request">
+    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="row">
+      <label>First name<input name="first_name" required autocomplete="given-name"></label>
+      <label>Last name<input name="last_name" required autocomplete="family-name"></label>
+    </div>
+    <div class="row">
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+    </div>
+    <div class="row">
+      <label>ZIP code<input name="zip" id="q-zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
+      <label>Insurance type
+        <select name="type" id="q-type">
+          <option>Auto</option><option>Home</option><option>Auto &amp; Home</option><option>Renters</option>
+          <option>Boat</option><option>Life</option><option>Motorcycle</option><option>Pet</option><option>RV</option>
+        </select></label>
+    </div>
+    <label>Best time to reach you
+      <select name="contact_time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label>
+    <label>Anything we should know?<textarea name="notes" rows="4" placeholder="Current carrier, renewal date, vehicles, etc."></textarea></label>
+    <label class="consent"><input type="checkbox" name="sms_consent" value="yes"> <span>By checking this box and submitting this form, or by texting Indemnus Insurance, I agree to receive text message replies from Indemnus Insurance to my messages and inquiries (such as questions about quotes, policies, claims, or service) at the mobile number provided. Indemnus only replies to messages I send and does not send marketing texts. Message frequency varies and depends on your messages. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. <a href="privacy-policy.html" target="_blank">Privacy Policy</a> &middot; <a href="sms-terms-and-conditions.html" target="_blank">SMS Terms</a></span></label>
+    <button class="btn" type="submit">Request my quote</button>
+    <p class="form-msg" role="status" hidden>Thanks! An Indemnus agent will contact you shortly.</p>
+    <p class="form-err" role="alert" hidden>We could not send that just now, and we do not want you to lose your request. Please call <a href="tel:8009799030">800-979-9030</a> (Mon&ndash;Fri, 9:00 am &ndash; 5:00 pm) or <a class="mailfallback" href="mailto:service@indemnus.com">email us</a> and we will take care of it.</p>
+  </form>
+  <aside class="aside">
+    <h3>Prefer to talk?</h3>
+    <p>Call us and we'll run quotes while you're on the phone.</p>
+    <p class="big-phone"><a href="tel:8009799030">800-979-9030</a></p>
+    <p class="muted">Main: <a href="tel:5152741111">515-274-1111</a></p>
+    <hr>
+    <h3>What happens next</h3>
+    <ol class="steps"><li>We review your request</li><li>We compare multiple carriers</li><li>We walk you through your best options</li></ol>
+  </aside>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+  <div>
+    <h4>Insurance</h4>
+    <ul>
+      <li><a href="insurance.html#auto">Auto</a></li>
+      <li><a href="insurance.html#home">Home &amp; Renters</a></li>
+      <li><a href="insurance.html#boat">Boat / Watercraft</a></li>
+      <li><a href="insurance.html#life">Life</a></li>
+      <li><a href="insurance.html#motorcycle">Motorcycle</a></li>
+      <li><a href="insurance.html#pet">Pet</a></li>
+      <li><a href="insurance.html#rv">RV</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Services</h4>
+    <ul>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="customer-service.html#client-center">Client Center</a></li>
+      <li><a href="customer-service.html#carriers">Contact Your Carrier</a></li>
+      <li><a href="quote.html">Compare Quotes</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <div class="footer-logo"><a class="logo" href="index.html" aria-label="Indemnus home"><img src="img/indemnus.png" alt="Indemnus - insurance on your terms" width="320" height="66"></a></div>
+    <address>
+      PO Box 65487<br>West Des Moines, IA 50265<br>
+      Main: <a href="tel:5152741111">515-274-1111</a><br>
+      Toll free: <a href="tel:8009799030">800-979-9030</a><br>
+      <a href="mailto:service@indemnus.com">service@indemnus.com</a>
+    </address>
+  </div>
+</div>
+<div class="wrap footer-bottom">
+  <span>&copy; <span id="year">2026</span> Indemnus Corporation. All rights reserved.</span>
+  <span><a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="sms-terms-and-conditions.html">SMS Terms &amp; Conditions</a></span>
+</div></footer>
+<button class="to-top" aria-label="Back to top">&uarr;</button>
+<script src="js/main.js"></script>
+<script src="js/chatbot-faq.js" defer></script>
+<script src="js/chatbot.js" defer></script>
+<script src="js/reveal.js"></script></body>
+</html>
