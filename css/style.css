@@ -1,4 +1,4 @@
-/* Indemnus Insurance Agency — "insurance on your terms"
+/* Indemnus — "insurance on your terms"
    Brand colors taken from indemnus.com and the Indemnus logo. */
 :root{
   --brand:#0077a3;        /* Indemnus blue */
@@ -295,6 +295,7 @@ input:user-invalid{border-color:#c0392b}
 .client-center{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center;box-shadow:var(--shadow-sm)}
 .client-center h2{font-size:1.8rem}
 .carrier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+#carriers .carrier-grid + .section-head{margin-top:3.25rem}
 .carrier-card{background:#fff;border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow-sm);border-top:4px solid var(--brand);transition:transform .35s var(--ease),box-shadow .35s}
 .carrier-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .carrier-card h3{font-style:italic;font-size:1.5rem;padding-bottom:.75rem;margin-bottom:.5rem;border-bottom:1px solid var(--line)}
@@ -414,7 +415,7 @@ input:user-invalid{border-color:#c0392b}
 @media (max-width:1000px){.two-col.two-col-art{grid-template-columns:1fr}.welcome-art{max-width:200px;margin:0 auto}}
 
 /* Speech bubble beside iBoy in the hero */
-.iboy-bubble{position:absolute;z-index:3;top:4%;right:-4%;max-width:190px;padding:.75rem 1.1rem;background:#fff;color:var(--brand-deep,#003f57);font:italic 700 1.05rem/1.25 var(--head);text-align:center;border-radius:18px;box-shadow:0 12px 28px rgba(0,30,50,.3);animation:float 6s ease-in-out infinite}
+.iboy-bubble{position:absolute;z-index:3;top:4%;right:-4%;padding:.75rem 1.1rem;background:#fff;color:var(--brand-deep,#003f57);font:italic 700 1.05rem/1.25 var(--head);text-align:center;white-space:nowrap;border-radius:18px;box-shadow:0 12px 28px rgba(0,30,50,.3);animation:float 6s ease-in-out infinite}
 .iboy-bubble::after{content:"";position:absolute;left:-17px;bottom:-15px;width:36px;height:32px;background:#fff;clip-path:polygon(100% 0,100% 55%,0 100%)}
 .carrier-logo.carrier-logo-wide{width:130px}
 
@@ -428,6 +429,31 @@ html:not(.fx) .ab-step .ab-dot{background:var(--brand-deep);border-color:var(--a
 html:not(.fx) :is(a,button,.btn,.line-card,.line-detail,.why,.ab-card,.ab-tile,.carrier-card,.service-card):hover{transform:none!important}
 html:not(.fx) .site-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}
 html:not(.fx) .welcome-art img{-webkit-mask-image:none!important;mask-image:none!important;mix-blend-mode:normal!important}
+
+/* Carrier logo marquee between the quote hero and Welcome */
+.logo-marquee{padding:1.6rem 0 1.85rem;background:#fff;border-bottom:1px solid var(--line)}
+.logo-marquee .section-head{margin-bottom:.85rem}
+.logo-marquee-window{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.logo-marquee-track{display:flex;width:max-content;animation:logo-marquee 46s linear infinite}
+.logo-marquee-set{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.logo-marquee-set li{flex:none;display:flex;align-items:center;justify-content:center;height:52px;margin-right:3.25rem}
+.logo-marquee-set img{height:40px;width:auto;max-width:168px;object-fit:contain;display:block}
+@keyframes logo-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:600px){
+  .logo-marquee{padding:1.25rem 0 1.4rem}
+  .logo-marquee-set li{height:44px;margin-right:2rem}
+  .logo-marquee-set img{height:32px;max-width:132px}
+}
+@media (prefers-reduced-motion:reduce){
+  .logo-marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;row-gap:.5rem}
+  .logo-marquee-set[aria-hidden="true"]{display:none}
+  .logo-marquee-window{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .logo-marquee-set{flex-wrap:wrap;justify-content:center;max-width:1180px;margin:0 auto}
+}
+html:not(.fx) .logo-marquee-track{flex-wrap:wrap;width:auto;justify-content:center}
+html:not(.fx) .logo-marquee-set[aria-hidden="true"]{display:none}
+html:not(.fx) .logo-marquee-window{overflow:visible;-webkit-mask-image:none;mask-image:none}
+html:not(.fx) .logo-marquee-set{flex-wrap:wrap;justify-content:center;max-width:1180px;margin:0 auto}
 
 /* Welcome art is now the standalone 25 Years badge */
 .welcome-art{display:flex;justify-content:center;align-items:flex-start}
