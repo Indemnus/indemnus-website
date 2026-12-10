@@ -435,11 +435,9 @@ html:not(.fx) .welcome-art img{-webkit-mask-image:none!important;mask-image:none
 .logo-marquee .section-head{margin-bottom:.85rem}
 .logo-marquee-window{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .logo-marquee-track{display:flex;width:max-content;animation:logo-marquee 46s linear infinite}
-.logo-marquee:hover .logo-marquee-track{animation-play-state:paused}
 .logo-marquee-set{display:flex;align-items:center;margin:0;padding:0;list-style:none}
 .logo-marquee-set li{flex:none;display:flex;align-items:center;justify-content:center;height:52px;margin-right:3.25rem}
-.logo-marquee-set img{height:40px;width:auto;max-width:168px;object-fit:contain;display:block;filter:grayscale(1);opacity:.7;transition:filter .25s var(--ease),opacity .25s}
-.logo-marquee-set li:hover img{filter:none;opacity:1}
+.logo-marquee-set img{height:40px;width:auto;max-width:168px;object-fit:contain;display:block}
 @keyframes logo-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (max-width:600px){
   .logo-marquee{padding:1.25rem 0 1.4rem}
