@@ -73,8 +73,8 @@
     if (!box || !widget) return;
     widget.style.transform = '';
     box.style.height = '';
-    var available = box.clientWidth;
-    var width = widget.offsetWidth || 304;
+    var available = box.clientWidth || form.clientWidth;
+    var width = 304;
     var height = widget.offsetHeight || 78;
     if (available && width > available) {
       var scale = available / width;
