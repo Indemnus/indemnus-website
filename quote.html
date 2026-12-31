@@ -40,7 +40,7 @@
 
 <section class="section"><div class="wrap form-layout">
   <!-- Lead capture: works out of the box on Netlify Forms (no EZLynx connection needed). Submissions arrive in Netlify > Forms and can email the team. -->
-  <form class="form-card" id="quote-form" name="quote-request" action="/thanks.html" method="post" data-netlify="true" netlify-honeypot="bot-field">
+  <form class="form-card" id="quote-form" name="quote-request" action="/thanks.html" method="post" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
     <input type="hidden" name="form-name" value="quote-request">
     <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
     <div class="row">
@@ -63,6 +63,8 @@
       <select name="contact_time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label>
     <label>Anything we should know?<textarea name="notes" rows="4" placeholder="Current carrier, renewal date, vehicles, etc."></textarea></label>
     <label class="consent"><input type="checkbox" name="sms_consent" value="yes"> <span>By checking this box and submitting this form, or by texting Indemnus Insurance, I agree to receive text message replies from Indemnus Insurance to my messages and inquiries (such as questions about quotes, policies, claims, or service) at the mobile number provided. Indemnus only replies to messages I send and does not send marketing texts. Message frequency varies and depends on your messages. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. <a href="privacy-policy.html" target="_blank">Privacy Policy</a> &middot; <a href="sms-terms-and-conditions.html" target="_blank">SMS Terms</a></span></label>
+    <div class="form-captcha"><div data-netlify-recaptcha="true"></div></div>
+    <p class="form-captcha-err" role="alert" hidden>Please complete the captcha before submitting.</p>
     <button class="btn" type="submit">Request my quote</button>
     <p class="form-msg" role="status" hidden>Thanks! An Indemnus agent will contact you shortly.</p>
     <p class="form-err" role="alert" hidden>We could not send that just now, and we do not want you to lose your request. Please call <a href="tel:8009799030">800-979-9030</a> (Mon&ndash;Fri, 9:00 am &ndash; 5:00 pm) or <a class="mailfallback" href="mailto:service@indemnus.com">email us</a> and we will take care of it.</p>
