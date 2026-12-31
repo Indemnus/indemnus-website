@@ -1,3 +1,19 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   publish = "."
   command = ""
+
+# Security headers for every response. CSP is tuned to what the static pages
+# actually load: same-origin HTML/CSS/JS/images, Google Fonts, the inline
+# feature-check script, inline style attributes, Netlify Forms POSTs to this
+# origin, and the Netlify Drawer on deploy previews.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://app.netlify.com https://netlify-cdp-loader.netlify.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://app.netlify.com; img-src 'self' data: https://app.netlify.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://app.netlify.com; frame-src https://app.netlify.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), usb=(), browsing-topics=()"
+    Strict-Transport-Security = "max-age=31536000"
