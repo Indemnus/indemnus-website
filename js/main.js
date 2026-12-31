@@ -66,17 +66,70 @@
   }
   if (topic && params.get('topic')) topic.value = params.get('topic');
 
+  // Scale the reCAPTCHA widget down when the form card is narrower than 304px.
+  function fitCaptcha(form) {
+    var box = form.querySelector('.form-captcha');
+    var widget = form.querySelector('.g-recaptcha');
+    if (!box || !widget) return;
+    widget.style.transform = '';
+    box.style.height = '';
+    var available = box.clientWidth;
+    var width = widget.offsetWidth || 304;
+    var height = widget.offsetHeight || 78;
+    if (available && width > available) {
+      var scale = available / width;
+      widget.style.transform = 'scale(' + scale + ')';
+      box.style.height = Math.ceil(height * scale) + 'px';
+    }
+  }
+
+  function captchaPresent(form) {
+    return !!(form.querySelector('.g-recaptcha, [data-netlify-recaptcha], iframe[src*="recaptcha"]'));
+  }
+
+  function captchaResponse(form) {
+    var field = form.querySelector('[name="g-recaptcha-response"]');
+    if (field && field.value) return field.value;
+    if (window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {
+      try { return window.grecaptcha.getResponse() || ''; } catch (e) { return ''; }
+    }
+    return '';
+  }
+
+  function resetCaptcha() {
+    if (window.grecaptcha && typeof window.grecaptcha.reset === 'function') {
+      try { window.grecaptcha.reset(); } catch (e) {}
+    }
+  }
+
+  function pathOf(url) {
+    try { return (new URL(url, location.href).pathname.replace(/\/$/, '') || '/'); }
+    catch (e) { return ''; }
+  }
+
   // Lead-capture submit: posts the form in the background (Netlify Forms by default).
   // If the send fails for any reason, the visitor sees phone/email fallback with their
   // details pre-filled in an email link, so a quote request is never lost.
   document.querySelectorAll('form.form-card').forEach(function (form) {
+    fitCaptcha(form);
+    if (window.MutationObserver) {
+      new MutationObserver(function () { fitCaptcha(form); }).observe(form, { childList: true, subtree: true });
+    }
+    window.addEventListener('resize', function () { fitCaptcha(form); });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = form.querySelector('.form-msg');
       var err = form.querySelector('.form-err');
+      var captchaErr = form.querySelector('.form-captcha-err');
       var btn = form.querySelector('button[type=submit]');
       if (err) err.hidden = true;
       if (msg) msg.hidden = true;
+      if (captchaErr) captchaErr.hidden = true;
+      if (location.protocol !== 'file:' && captchaPresent(form) && !captchaResponse(form)) {
+        if (captchaErr) captchaErr.hidden = false;
+        return;
+      }
       if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending...'; }
       var data = new FormData(form);
       var body = new URLSearchParams();
@@ -84,12 +137,14 @@
       function ok() {
         if (msg) msg.hidden = false;
         form.reset();
+        resetCaptcha();
+        fitCaptcha(form);
         if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
       }
       function fail() {
         if (err) {
           var lines = [];
-          data.forEach(function (v, k) { if (k !== 'form-name' && k !== 'bot-field' && v) lines.push(k.replace(/_/g, ' ') + ': ' + v); });
+          data.forEach(function (v, k) { if (k !== 'form-name' && k !== 'bot-field' && k !== 'g-recaptcha-response' && v) lines.push(k.replace(/_/g, ' ') + ': ' + v); });
           var a = err.querySelector('.mailfallback');
           if (a) a.href = 'mailto:service@indemnus.com?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(lines.join('\n'));
           err.hidden = false;
@@ -101,7 +156,14 @@
       var ctl = window.AbortController ? new AbortController() : null;
       var t = setTimeout(function () { if (ctl) ctl.abort(); }, 10000);
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString(), signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { clearTimeout(t); r.ok ? ok() : fail(); })
+        .then(function (r) {
+          clearTimeout(t);
+          // Netlify rejects a failed captcha by redirecting back to this page.
+          var here = pathOf(location.href);
+          var landed = pathOf(r.url);
+          if (!r.ok || (landed && here && landed === here && here !== '/')) { fail(); return; }
+          ok();
+        })
         .catch(function () { clearTimeout(t); fail(); });
     });
   });

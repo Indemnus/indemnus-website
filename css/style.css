@@ -389,8 +389,10 @@ input:user-invalid{border-color:#c0392b}
 .shield img{height:468px}
 
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-err[hidden],.form-msg[hidden]{display:none}
-.form-err{background:#fdecea;color:#8a1f17;padding:.9rem 1rem;border-radius:10px;margin:0;font-weight:600}
+.form-captcha{max-width:100%;min-height:78px}
+.form-captcha .g-recaptcha{transform-origin:left top}
+.form-err[hidden],.form-msg[hidden],.form-captcha-err[hidden]{display:none}
+.form-err,.form-captcha-err{background:#fdecea;color:#8a1f17;padding:.9rem 1rem;border-radius:10px;margin:0;font-weight:600}
 .form-err a{color:inherit;text-decoration:underline}
 
 /* Carrier logos next to names */
