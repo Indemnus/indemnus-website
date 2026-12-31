@@ -71,15 +71,25 @@
     var box = form.querySelector('.form-captcha');
     var widget = form.querySelector('.g-recaptcha');
     if (!box || !widget) return;
+    var inner = box.firstElementChild;
     widget.style.transform = '';
+    widget.style.transformOrigin = 'center top';
     box.style.height = '';
+    box.style.minHeight = '';
+    if (inner) { inner.style.height = ''; inner.style.minHeight = ''; }
     var available = box.clientWidth || form.clientWidth;
     var width = 304;
     var height = widget.offsetHeight || 78;
     if (available && width > available) {
       var scale = available / width;
+      var fitted = Math.ceil(height * scale);
       widget.style.transform = 'scale(' + scale + ')';
-      box.style.height = Math.ceil(height * scale) + 'px';
+      box.style.height = fitted + 'px';
+      box.style.minHeight = fitted + 'px';
+      if (inner) {
+        inner.style.height = fitted + 'px';
+        inner.style.minHeight = fitted + 'px';
+      }
     }
   }
 
